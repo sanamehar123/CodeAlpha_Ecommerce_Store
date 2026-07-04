@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Ecommerce Store</title>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+
+    <header style="background-color: #333; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;">
+        <h2 style="margin: 0; cursor: pointer;" onclick="window.location.reload()">My Store</h2>
+        <div>
+            <button id="cart-btn" onclick="openCart()" style="background-color: #ff9900; color: white; border: none; padding: 10px 15px; cursor: pointer; font-weight: bold; border-radius: 4px;">
+                Cart (0)
+            </button>
+        </div>
+    </header>
+
+    <main style="padding: 40px 20px;">
+        <h3 style="text-align: center; color: #333; margin-bottom: 30px; font-size: 28px;">Featured Products</h3>
+        
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; max-width: 1400px; margin: 0 auto;">
+            
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&auto=format&fit=crop&q=60" alt="Gaming Headset" onclick="viewProduct(1)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(1)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Gaming Headset</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$25.00</p>
+                <button onclick="addToCart(1)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=60" alt="Smart Watch" onclick="viewProduct(2)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(2)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Smart Watch</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$40.00</p>
+                <button onclick="addToCart(2)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=240&auto=format&fit=crop&q=60" alt="Wireless Mouse" onclick="viewProduct(3)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(3)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Wireless Mouse</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$12.00</p>
+                <button onclick="addToCart(3)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=240&auto=format&fit=crop&q=60" alt="HD Headphones" onclick="viewProduct(4)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(4)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">HD Headphones</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$35.00</p>
+                <button onclick="addToCart(4)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=240&auto=format&fit=crop&q=60" alt="Mechanical Keyboard" onclick="viewProduct(5)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(5)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Mechanical Keyboard</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$45.00</p>
+                <button onclick="addToCart(5)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=240&auto=format&fit=crop&q=60" alt="24\" HD Monitor" onclick="viewProduct(6)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(6)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">24" HD Monitor</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$150.00</p>
+                <button onclick="addToCart(6)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=240&auto=format&fit=crop&q=60" alt="RGB Mouse Pad" onclick="viewProduct(7)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(7)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">RGB Mouse Pad</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$15.00</p>
+                <button onclick="addToCart(7)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=240&auto=format&fit=crop&q=60" alt="Fitness Tracker" onclick="viewProduct(8)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(8)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Fitness Tracker</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$29.00</p>
+                <button onclick="addToCart(8)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=240&auto=format&fit=crop&q=60" alt="1TB External SSD" onclick="viewProduct(9)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(9)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">1TB External SSD</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$79.00</p>
+                <button onclick="addToCart(9)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=240&auto=format&fit=crop&q=60" alt="1080p HD Webcam" onclick="viewProduct(10)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(10)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">1080p HD Webcam</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$48.00</p>
+                <button onclick="addToCart(10)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=240&auto=format&fit=crop&q=60" alt="Gaming Controller" onclick="viewProduct(11)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(11)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Gaming Controller</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$45.00</p>
+                <button onclick="addToCart(11)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=240&auto=format&fit=crop&q=60" alt="10-inch Tablet" onclick="viewProduct(12)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(12)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">10-inch Tablet</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$120.00</p>
+                <button onclick="addToCart(12)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=240&auto=format&fit=crop&q=60" alt="Full HD Projector" onclick="viewProduct(13)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(13)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Full HD Projector</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$180.00</p>
+                <button onclick="addToCart(13)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=240&auto=format&fit=crop&q=60" alt="Portable Speaker" onclick="viewProduct(14)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(14)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Portable Speaker</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$22.00</p>
+                <button onclick="addToCart(14)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+            <div style="background-color: white; border: 1px solid #ddd; padding: 15px; width: 220px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <img src="https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=240&auto=format&fit=crop&q=60" alt="Aluminum Laptop Stand" onclick="viewProduct(15)" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: pointer;">
+                <h4 onclick="viewProduct(15)" style="color: #333; margin: 12px 0 5px 0; font-size: 16px; cursor: pointer;">Laptop Stand</h4>
+                <p style="color: #ff9900; font-weight: bold; font-size: 16px; margin: 5px 0 12px 0;">$38.00</p>
+                <button onclick="addToCart(15)" style="background-color: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; width: 100%; font-weight: bold;">Add to Cart</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="cart-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;">
+        <div style="background-color: white; padding: 30px; border-radius: 8px; width: 400px; max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.2); position: relative;">
+            <h3 style="margin-top: 0; color: #333;">Your Shopping Cart</h3>
+            <hr>
+            
+            <div id="cart-items-list" style="margin: 15px 0; max-height: 200px; overflow-y: auto;">
+                </div>
+
+            <p style="font-size: 16px; color: #555; font-weight: bold;">Total Items: <span id="modal-cart-count" style="color: #333;">0</span></p>
+            <p style="font-size: 16px; color: #555; font-weight: bold;">Total Bill: <span id="modal-cart-total" style="color: #28a745;">$0.00</span></p>
+            
+            <form id="order-form" onsubmit="processOrder(event)" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <label style="font-weight: bold; color: #555;">Shipping Address:</label>
+                <input type="text" id="user-address" placeholder="Enter your full address" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                
+                <label style="font-weight: bold; color: #555;">Phone Number:</label>
+                <input type="tel" id="user-phone" placeholder="Enter phone number" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button type="button" onclick="closeCart()" style="background-color: #6c757d; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 4px; flex: 1; font-weight: bold;">Close</button>
+                    <button type="submit" style="background-color: #ff9900; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 4px; flex: 1; font-weight: bold;">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="product-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1001;">
+        <div style="background-color: white; padding: 30px; border-radius: 8px; width: 450px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); text-align: center; position: relative;">
+            <span onclick="closeProduct()" style="position: absolute; top: 10px; right: 20px; font-size: 28px; cursor: pointer; color: #aaa; font-weight: bold;">&times;</span>
+            <img id="detail-img" src="" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: 6px;">
+            <h3 id="detail-title" style="color: #333; margin: 15px 0 5px 0;"></h3>
+            <p id="detail-price" style="color: #ff9900; font-weight: bold; font-size: 20px; margin: 5px 0;"></p>
+            <p id="detail-desc" style="color: #666; font-size: 14px; line-height: 1.5; padding: 0 10px; margin-bottom: 20px;"></p>
+            <button id="detail-add-btn" style="background-color: #28a745; color: white; border: none; padding: 12px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; width: 80%;">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        // Centralized Array Database for 15 Products
+        const products = [
+            { id: 1, name: "Gaming Headset", price: 25.00, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=240&auto=format&fit=crop&q=60", desc: "Immersive gaming headphones with premium bass, multi-platform compatibility, and an adjustable crystal-clear noise-canceling microphone." },
+            { id: 2, name: "Smart Watch", price: 40.00, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=240&auto=format&fit=crop&q=60", desc: "Track your fitness steps, real-time heart rate monitoring, sleep patterns, and get instant smartphone notifications with sleek water-resistant glass." },
+            { id: 3, name: "Wireless Mouse", price: 12.00, img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=240&auto=format&fit=crop&q=60", desc: "Ergonomic 2.4GHz wireless pointer equipped with adjustable DPI settings, optical tracking engine, and dynamic silent-click buttons." },
+            { id: 4, name: "HD Headphones", price: 35.00, img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=240&auto=format&fit=crop&q=60", desc: "Studio quality over-ear high-fidelity headphones crafted with luxurious plush ear-cushions and robust active ambient isolation." },
+            { id: 5, name: "Mechanical Keyboard", price: 45.00, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=240&auto=format&fit=crop&q=60", desc: "Full tactical responsive mechanical structure offering tactile clicky blue switches, stunning multi-color RGB backlit rows, and anti-ghosting design." },
+            { id: 6, name: "24\" HD Monitor", price: 150.00, img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=240&auto=format&fit=crop&q=60", desc: "Ultra-thin bezels displaying brilliant Full HD 1080p graphics, blazing fast 75Hz refresh fluid rate, and protective eye-care features." },
+            { id: 7, name: "RGB Mouse Pad", price: 15.00, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=240&auto=format&fit=crop&q=60", desc: "Micro-textured super smooth surface optimizing precise mouse glides, integrated with multi-mode perimeter customizable LED tube lighting." },
+            { id: 8, name: "Fitness Tracker", price: 29.00, img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=240&auto=format&fit=crop&q=60", desc: "Lightweight premium sports band tracking your active sports calories, customized daily step counts, and auto sedentary alert metrics." },
+            { id: 9, name: "1TB External SSD", price: 79.00, img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=240&auto=format&fit=crop&q=60", desc: "Shockproof pocket-sized state drive delivering hyper read/write transfers up to 1050MB/s for big assets, videos, and source code databases." },
+            { id: 10, name: "1080p HD Webcam", price: 48.00, img: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=240&auto=format&fit=crop&q=60", desc: "Crystal clear auto-focus widescreen stream capturing stunning video calls with built-in dual stereo sound filtering microphones." },
+            { id: 11, name: "Gaming Controller", price: 45.00, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=240&auto=format&fit=crop&q=60", desc: "Ergonomic wireless gaming gamepad with precise dual analog sticks, haptic rumble feedback vibration, and highly responsive triggers." },
+            { id: 12, name: "10-inch Tablet", price: 120.00, img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=240&auto=format&fit=crop&q=60", desc: "Vibrant high resolution touchscreen display backed by an efficient octa-core computing architecture ideal for reading, tasks, and media." },
+            { id: 13, name: "Full HD Projector", price: 180.00, img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=240&auto=format&fit=crop&q=60", desc: "Home theater cinematic projector featuring high brightness lumens, native 1080p output, wireless screen mirroring, and built-in speakers." },
+            { id: 14, name: "Portable Speaker", price: 22.00, img: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=240&auto=format&fit=crop&q=60", desc: "Compact punchy wireless audio box pushing deep enhanced bass outputs with long robust playback hours perfect for desks and travel." },
+            { id: 15, name: "Laptop Stand", price: 38.00, img: "https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=240&auto=format&fit=crop&q=60", desc: "Fully adjustable heavy duty aluminum alloy construction raising matching screens to clean structural eye level preventing spine fatigue." }
+        ];
+
+        // Global Cart Object Store (Tracks added product IDs and counts)
+        let cart = {};
+
+        // Product Cart me add karne ka function
+        function addToCart(productId) {
+            if (cart[productId]) {
+                cart[productId] += 1;
+            } else {
+                cart[productId] = 1;
+            }
+            updateCartButtonCount();
+            alert("Product added to cart successfully!");
+        }
+
+        // Auxiliary counter routine to update the badge text
+        function updateCartButtonCount() {
+            let totalCount = 0;
+            for (let id in cart) {
+                totalCount += cart[id];
+            }
+            document.getElementById("cart-btn").innerText = "Cart (" + totalCount + ")";
+        }
+
+        // Open Shopping Cart View & Render internal item rows
+        function openCart() {
+            let totalCount = 0;
+            let totalBill = 0;
+            let itemsContainer = document.getElementById("cart-items-list");
+            itemsContainer.innerHTML = ""; // Container pehle khaali karein
+
+            // Build item rows dynamically
+            for (let id in cart) {
+                let qty = cart[id];
+                let itemObj = products.find(p => p.id == id);
+                if (itemObj) {
+                    totalCount += qty;
+                    totalBill += (itemObj.price * qty);
+
+                    // Row design structure
+                    let row = document.createElement("div");
+                    row.style.display = "flex";
+                    row.style.justify = "space-between";
+                    row.style.alignItems = "center";
+                    row.style.padding = "8px 0";
+                    row.style.borderBottom = "1px dashed #eee";
+                    row.innerHTML = `
+                        <div style="font-size: 14px; color:#333;"><strong>${itemObj.name}</strong> x ${qty}</div>
+                        <div style="font-size: 14px; color:#28a745; font-weight:bold;">$${(itemObj.price * qty).toFixed(2)}</div>
+                    `;
+                    itemsContainer.appendChild(row);
+                }
+            }
+
+            if (totalCount === 0) {
+                itemsContainer.innerHTML = `<p style="color:#aaa; text-align:center; font-size:14px;">Your cart is currently empty.</p>`;
+            }
+
+            document.getElementById("modal-cart-count").innerText = totalCount;
+            document.getElementById("modal-cart-total").innerText = "$" + totalBill.toFixed(2);
+            document.getElementById("cart-modal").style.display = "flex";
+        }
+
+        function closeCart() {
+            document.getElementById("cart-modal").style.display = "none";
+        }
+
+        // Product Details View Trigger
+        function viewProduct(productId) {
+            let itemObj = products.find(p => p.id == productId);
+            if (itemObj) {
+                document.getElementById("detail-img").src = itemObj.img;
+                document.getElementById("detail-title").innerText = itemObj.name;
+                document.getElementById("detail-price").innerText = "$" + itemObj.price.toFixed(2);
+                document.getElementById("detail-desc").innerText = itemObj.desc;
+                
+                // Add to Cart inside Detail Screen binder
+                document.getElementById("detail-add-btn").onclick = function() {
+                    addToCart(productId);
+                    closeProduct();
+                };
+                
+                document.getElementById("product-modal").style.display = "flex";
+            }
+        }
+
+        function closeProduct() {
+            document.getElementById("product-modal").style.display = "none";
+        }
+
+        // Order Process execution routine via fetch API
+        function processOrder(event) {
+            event.preventDefault();
+            
+            let totalCount = 0;
+            for (let id in cart) {
+                totalCount += cart[id];
+            }
+
+            if(totalCount === 0) {
+                alert("Your cart is empty! Please add products first.");
+                return;
+            }
+
+            let address = document.getElementById("user-address").value;
+            let phone = document.getElementById("user-phone").value;
+
+            // Generate detailed order body containing exact structured cart items mapping
+            let orderItemsData = [];
+            for (let id in cart) {
+                let targetProd = products.find(p => p.id == id);
+                orderItemsData.push({
+                    productId: id,
+                    productName: targetProd.name,
+                    quantity: cart[id],
+                    unitPrice: targetProd.price
+                });
+            }
+
+            let orderData = {
+                itemsCount: totalCount,
+                itemsDetails: orderItemsData,
+                shippingAddress: address,
+                phoneNumber: phone
+            };
+
+            // Post payload downstream to API point
+            fetch('/api/order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert("Success! " + data.message);
+                
+                // Clear state on success
+                cart = {};
+                updateCartButtonCount();
+                document.getElementById("order-form").reset();
+                closeCart();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Something went wrong while placing the order.");
+            });
+        }
+    </script>
+
+</body>
+</html>
